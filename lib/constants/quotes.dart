@@ -1,0 +1,25 @@
+class Quotes {
+  static const List<String> quotes =[
+  "Every day is a new beginning. Take a deep breath and start again.",
+  "Small steps every day lead to big changes over time.",
+  "You are stronger than you think. Keep going!",
+  "Success is the sum of small efforts repeated day in and day out.",
+  "Don't watch the clock; do what it does. Keep going.",
+  "The secret of getting ahead is getting started.",
+  "You don't have to be great to start, but you have to start to be great.",
+  "Believe you can and you're halfway there.",
+  "Your only limit is you. Be brave and fearless!",
+  "Dream it. Wish it. Do it.",
+  "The harder you work for something, the greater you'll feel when you achieve it.",
+  "Don't stop when you're tired. Stop when you're done.",
+  "Wake up with determination. Go to bed with satisfaction.",
+  "Do something today that your future self will thank you for.",
+  "Little things make big days. Keep pushing forward!",
+  "It's going to be hard, but hard does not mean impossible.",
+  "Great things never come from comfort zones.",
+  "Don't limit your challenges. Challenge your limits.",
+  "You are capable of amazing things. Believe it!",
+  "The only bad workout is the one that didn't happen.",
+  "Strive for progress, not perfection.",
+];
+}
