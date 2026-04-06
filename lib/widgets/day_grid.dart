@@ -3,6 +3,7 @@ import 'package:ch_app/widgets/card_bg.dart';
 import 'package:ch_app/widgets/card_title.dart';
 import 'package:ch_app/widgets/legend_item.dart';
 import 'package:flutter/material.dart';
+import 'package:animate_do/animate_do.dart';
 
 class DayGrid extends StatefulWidget {
   const DayGrid({super.key,  required this.currentDay});
@@ -36,18 +37,24 @@ class _DayGridState extends State<DayGrid> {
             bool isCompleted = widget.currentDay-1 >= day;
             bool isCurrent = day == widget.currentDay && day <= 21;
             // bool isFuture = day > widget.currentDay;
-            return Container(
-              decoration: DayCardStyles.getDecoration(
-              isCompleted
-                    ? DayState.completed
-                    : isCurrent
-                        ? DayState.current
-                        : DayState.future,                  
-              ),
-              child: Center(
-                child: Text(
-                  '',
-                  
+            return Pulse(
+              animate: isCurrent,
+              infinite: true, // Makes it loop forever
+              duration: Duration(seconds: 2),
+              from: 1.0,
+              to:1.1,
+              child: Container(
+                decoration: DayCardStyles.getDecoration(
+                isCompleted
+                      ? DayState.completed
+                      : isCurrent
+                          ? DayState.current
+                          : DayState.future,                  
+                ),
+                child: Center(
+                  child: Text(
+                    '',                  
+                  ),
                 ),
               ),
             );

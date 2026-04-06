@@ -1,9 +1,13 @@
+import 'package:ch_app/screens/start_commit.dart';
+import 'package:ch_app/utils/navigation_helper.dart';
 import 'package:flutter/material.dart';
+import 'package:hive_flutter/adapters.dart';
 
 void showResetDialog(BuildContext context) {
+  var box = Hive.box('appBox');
   showDialog(
     context: context,
-    barrierDismissible: false, // 🔥 forces decision (recommended for reset)
+    barrierDismissible: false, 
     builder: (context) {
       return Dialog(
         backgroundColor: Colors.transparent,
@@ -90,9 +94,8 @@ void showResetDialog(BuildContext context) {
                   ElevatedButton(
                     onPressed: () {
                       Navigator.pop(context);
-
-                      // 👉 your logic
-                      // box.delete('commit');
+                      box.delete('commit');
+                      Navigator.pushAndRemoveUntil(context, FadeScaleRoute(page: StartCommit()), (route) => false); 
                     },
                     style: ElevatedButton.styleFrom(
                       padding: const EdgeInsets.symmetric(

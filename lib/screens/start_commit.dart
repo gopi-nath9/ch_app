@@ -18,7 +18,6 @@ final TextEditingController habitController = TextEditingController();
 
 double _buttonScale = 1.0;
 
-
   void handleStart() {
     if (habitController.text.trim().isEmpty) {
       ScaffoldMessenger.of(context).showSnackBar(
@@ -30,10 +29,7 @@ double _buttonScale = 1.0;
       "habitName": habitController.text.trim(),
       "startDate": DateTime.now(),
     };
-    box.put('commit', data);
-     ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text("Dream it. Wish it. Do it."),behavior: SnackBarBehavior.floating, backgroundColor: Colors.green,),
-      );
+    box.put('commit', data);    
     Navigator.pushAndRemoveUntil(context, SlideFadeRoute(page: Dashboard()), (route) => false);
   }
 
@@ -122,10 +118,10 @@ double _buttonScale = 1.0;
                       padding: const EdgeInsets.all(24),
                       margin: const EdgeInsets.only(bottom: 20),
                       decoration: BoxDecoration(
-                        color: const Color(0xFF1E293B).withOpacity(0.6),
+                        color: const Color(0xFF1E293B).withValues(alpha: 0.6),
                         borderRadius: BorderRadius.circular(24),
                         border: Border.all(
-                          color: const Color(0xFF334155).withOpacity(0.6),
+                          color: const Color(0xFF334155).withValues(alpha: 0.6),
                         ),
                       ),
       
@@ -156,7 +152,7 @@ double _buttonScale = 1.0;
                                   const TextStyle(color: Color(0xFF64748B)),
                               filled: true,
                               fillColor:
-                                  const Color(0xFF0F172A).withOpacity(0.6),
+                                  const Color(0xFF0F172A).withValues(alpha: 0.6),
                               contentPadding: const EdgeInsets.symmetric(
                                   vertical: 18, horizontal: 16),
                               border: OutlineInputBorder(
@@ -179,9 +175,6 @@ double _buttonScale = 1.0;
       
                           const SizedBox(height: 20),
       
-                          /// 🚀 BUTTON                     
-      
-      
                        GestureDetector(
         onTapDown: (_) => setState(() => _buttonScale = 0.94), // Sinks in
         onTapUp: (_) => setState(() => _buttonScale = 1.0),   // Pops back
@@ -201,7 +194,7 @@ double _buttonScale = 1.0;
           borderRadius: BorderRadius.circular(12),
           boxShadow: [
             BoxShadow(
-              color: Colors.orange.withOpacity(_buttonScale == 1.0 ? 0.4 : 0.2),
+              color: Colors.orange.withValues(alpha: _buttonScale == 1.0 ? 0.4 : 0.2),
               blurRadius: _buttonScale == 1.0 ? 12 : 6,
               offset: Offset(0, _buttonScale == 1.0 ? 6 : 2),
             ),
